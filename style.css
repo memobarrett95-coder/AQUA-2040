@@ -78,3 +78,25 @@
 .criteria-footnote b{color:var(--ink)}
 @media(max-width:900px){.criteria-intro{grid-template-columns:1fr;gap:18px}.criteria-route{grid-template-columns:repeat(2,1fr)}.criteria-check{grid-template-columns:1fr;gap:16px}}
 @media(max-width:600px){.criteria-manual{padding-top:75px}.criteria-grid{grid-template-columns:1fr}.criteria-route{gap:8px}.route-step{min-height:125px;padding:14px}.criterion-card{padding:21px 19px}.criteria-check{padding:21px 18px}.reach-reference b{font-size:15px}}
+
+/* INTERACTIVE CHECKLIST SCORING */
+.criteria-evaluation{min-width:0}
+.criteria-checklist{margin-bottom:20px}
+.criteria-score{background:var(--dark);color:var(--paper);border-radius:17px;padding:20px 22px}
+.score-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.score-label{font-size:9px;letter-spacing:.15em;color:#c6bdb2;font-weight:700}
+.score-value{display:flex;align-items:baseline;gap:3px;margin-top:4px}
+.score-value strong{font:600 46px/.95 'Space Grotesk';letter-spacing:-.05em;color:var(--orange2);font-variant-numeric:tabular-nums}
+.score-value span{font:600 17px 'Space Grotesk';color:var(--orange2)}
+.score-count{text-align:right;display:grid;gap:2px;font-size:10px;color:#c6bdb2}
+.score-count strong{font:600 17px 'Space Grotesk';color:var(--paper)}
+.score-track{height:8px;border-radius:20px;background:#51483f;overflow:hidden;margin:17px 0 13px}
+.score-track span{display:block;height:100%;width:0;background:var(--orange2);border-radius:20px;transition:width .25s ease}
+.score-level{font:600 15px 'Space Grotesk';margin-bottom:6px}
+.score-message{font-size:11px;line-height:1.7;color:#d4ccc2;margin:0}
+.score-priorities{margin-top:15px;padding-top:13px;border-top:1px solid #51483f;font-size:11px;line-height:1.6}
+.score-priorities>b{color:var(--orange2);font-size:10px;letter-spacing:.05em}
+.score-priorities ul{margin:8px 0;padding-left:18px;color:#e2dbd2}
+.score-priorities li{padding:2px 0}
+.score-priorities p{color:#c6bdb2;margin:7px 0 0;font-size:10px}
+@media(max-width:600px){.criteria-score{padding:18px}.score-value strong{font-size:40px}.score-top{align-items:center}}
