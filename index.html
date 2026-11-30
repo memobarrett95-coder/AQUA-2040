@@ -97,16 +97,25 @@
 <article class="criterion-card"><div class="criterion-index">CRITERIO 06 / ORGANIZACIÓN</div><h3>Procesos, capacitación y participación</h3><p>La adecuación física funciona mejor cuando se acompaña de procedimientos claros y participación de quienes utilizan el espacio.</p><ul><li>Define la secuencia de operaciones, responsabilidades y necesidades de cada estación.</li><li>Capacita sobre uso de equipos, posturas, reconocimiento de riesgos y procedimientos de seguridad.</li><li>Incorpora pausas activas y rotación de tareas cuando la evaluación de la operación lo permita.</li><li>Consulta a operadores, supervisión y calidad; documenta observaciones y propuestas.</li><li>Evalúa los cambios y ajusta el diseño con base en la experiencia y los resultados.</li></ul><div class="criterion-tool"><b>Herramientas:</b> entrevistas semiestructuradas, observación directa, listas de revisión y evaluación participativa.</div></article>
 </div>
 <div class="criteria-check">
-<div><p class="kicker">LISTA DE VERIFICACIÓN</p><h3>Antes de dar por adecuada una línea</h3><p>Utiliza esta lista como primera revisión. Una respuesta negativa señala un aspecto que requiere análisis; no representa por sí sola una certificación de seguridad o cumplimiento.</p></div>
+<div><p class="kicker">LISTA DE VERIFICACIÓN</p><h3>Antes de dar por adecuada una línea</h3><p>Marca los criterios que la planta cumple actualmente. Cada respuesta afirmativa equivale a 12.5 puntos. La evaluación es orientativa y permite identificar prioridades de mejora; no representa una certificación de seguridad o cumplimiento normativo.</p></div>
+<div class="criteria-evaluation">
 <div class="criteria-checklist">
-<label><input type="checkbox"> El flujo de materiales y personas está definido y no presenta cruces innecesarios.</label>
-<label><input type="checkbox"> Las áreas de almacenamiento y apoyo no invaden rutas de circulación.</label>
-<label><input type="checkbox"> Las alturas, alcances y superficies corresponden a las tareas y a los usuarios.</label>
-<label><input type="checkbox"> Se evaluaron posturas, repetición y manipulación manual de cargas.</label>
-<label><input type="checkbox"> Hay opciones para variar la postura cuando la actividad lo permite.</label>
-<label><input type="checkbox"> Se revisaron iluminación, temperatura, ruido, ventilación y calidad del aire.</label>
-<label><input type="checkbox"> El personal conoce los procedimientos y participó en la evaluación del puesto.</label>
-<label><input type="checkbox"> Los cambios se verificaron con observación e indicadores operativos y ergonómicos.</label>
+<label data-title="Definir el flujo de materiales y personas"><input type="checkbox"> El flujo de materiales y personas está definido y no presenta cruces innecesarios.</label>
+<label data-title="Liberar las rutas de circulación"><input type="checkbox"> Las áreas de almacenamiento y apoyo no invaden rutas de circulación.</label>
+<label data-title="Adaptar alturas y alcances"><input type="checkbox"> Las alturas, alcances y superficies corresponden a las tareas y a los usuarios.</label>
+<label data-title="Evaluar la carga física y los riesgos"><input type="checkbox"> Se evaluaron posturas, repetición y manipulación manual de cargas.</label>
+<label data-title="Facilitar la variación postural"><input type="checkbox"> Hay opciones para variar la postura cuando la actividad lo permite.</label>
+<label data-title="Mejorar las condiciones ambientales"><input type="checkbox"> Se revisaron iluminación, temperatura, ruido, ventilación y calidad del aire.</label>
+<label data-title="Fortalecer la capacitación y participación"><input type="checkbox"> El personal conoce los procedimientos y participó en la evaluación del puesto.</label>
+<label data-title="Verificar los resultados de los cambios"><input type="checkbox"> Los cambios se verificaron con observación e indicadores operativos y ergonómicos.</label>
+</div>
+<div class="criteria-score" aria-live="polite" aria-atomic="true">
+<div class="score-top"><div><span class="score-label">RESULTADO DE LA EVALUACIÓN</span><div class="score-value"><strong id="criteria-score">0</strong><span>%</span></div></div><div class="score-count"><strong id="criteria-count">0 de 8</strong><span>criterios cumplidos</span></div></div>
+<div class="score-track" role="progressbar" aria-label="Porcentaje de criterios cumplidos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="criteria-progress"><span id="criteria-progress-fill"></span></div>
+<div class="score-level" id="criteria-level">Pendiente de evaluación</div>
+<p class="score-message" id="criteria-message">Marca los criterios que sí cumple tu planta para obtener una calificación y conocer las mejoras recomendadas.</p>
+<div class="score-priorities" id="criteria-priorities"><b>Aspectos por trabajar</b><p>Al completar la evaluación aparecerán aquí los criterios que aún no se cumplen.</p></div>
+</div>
 </div>
 </div>
 <div class="criteria-footnote"><b>Alcance de la guía.</b> Estos criterios son una síntesis aplicada de la investigación y funcionan como punto de partida para el diagnóstico de una planta. Las dimensiones, capacidades, niveles ambientales y soluciones deben validarse en cada instalación y con la normativa vigente correspondiente.</div>
@@ -179,5 +188,47 @@ const viewer=document.querySelector('#loop-model');
 document.querySelector('[data-reset]').onclick=()=>{viewer.cameraOrbit='0deg 75deg 105%';viewer.fieldOfView='auto'};
 document.querySelector('[data-ar]').onclick=async()=>{try{await viewer.activateAR()}catch(e){alert('La realidad aumentada requiere un dispositivo compatible con AR Quick Look.')}};
 </script>
+
+<script>
+(()=>{
+ const checklist=document.querySelector('.criteria-checklist');
+ if(!checklist)return;
+ const inputs=[...checklist.querySelectorAll('input[type="checkbox"]')];
+ const score=document.getElementById('criteria-score');
+ const count=document.getElementById('criteria-count');
+ const progress=document.getElementById('criteria-progress');
+ const fill=document.getElementById('criteria-progress-fill');
+ const level=document.getElementById('criteria-level');
+ const message=document.getElementById('criteria-message');
+ const priorities=document.getElementById('criteria-priorities');
+ const feedback=[
+  {max:25,title:'Nivel crítico · Requiere atención prioritaria',message:'La línea presenta varias oportunidades de mejora que pueden afectar la seguridad, la ergonomía y la continuidad operativa. Comienza por ordenar el flujo y liberar las rutas de circulación; después atiende los riesgos físicos y las condiciones del puesto. Establece un plan de intervención por etapas.'},
+  {max:50,title:'Nivel inicial · Requiere mejoras importantes',message:'Ya existen algunos elementos favorables, pero todavía hay aspectos fundamentales por resolver. Prioriza la distribución espacial, la adaptación antropométrica y la evaluación de la carga física. Define responsables y plazos para corregir los puntos pendientes.'},
+  {max:75,title:'Nivel intermedio · Consolidar la adecuación',message:'La planta cuenta con una base de trabajo, aunque persisten oportunidades que pueden limitar el bienestar y la eficiencia. Enfócate en mejorar las condiciones ambientales, facilitar la alternancia postural y fortalecer la capacitación y participación del personal.'},
+  {max:99,title:'Nivel favorable · Afinar y verificar',message:'La mayoría de los criterios se cumple. Atiende los puntos pendientes y comprueba que las mejoras funcionen durante la operación real. Mantén el seguimiento con observaciones, indicadores y retroalimentación de los trabajadores.'},
+  {max:100,title:'Nivel completo · Mantener y mejorar continuamente',message:'La planta cumple los ocho criterios considerados en esta guía. Conserva las condiciones alcanzadas, revisa periódicamente los puestos y vuelve a aplicar la evaluación cuando cambien los productos, procesos, equipos o necesidades del personal.'}
+ ];
+ function update(){
+  const done=inputs.filter(input=>input.checked).length;
+  const percent=done/inputs.length*100;
+  score.textContent=Number.isInteger(percent)?String(percent):percent.toFixed(1);
+  count.textContent=done+' de '+inputs.length;
+  fill.style.width=percent+'%';
+  progress.setAttribute('aria-valuenow',String(percent));
+  const band=feedback.find(item=>percent<=item.max)||feedback[feedback.length-1];
+  level.textContent=band.title;
+  message.textContent=band.message;
+  const pending=inputs.filter(input=>!input.checked).map(input=>input.closest('label').dataset.title);
+  if(pending.length){
+   priorities.innerHTML='<b>Aspectos por trabajar</b><ul>'+pending.map(item=>'<li>'+item+'</li>').join('')+'</ul><p>Atiende estos puntos y vuelve a marcar la lista cuando hayas comprobado las mejoras.</p>';
+  }else{
+   priorities.innerHTML='<b>Aspectos por trabajar</b><p>No quedan criterios pendientes en esta lista. Mantén la revisión periódica y la mejora continua.</p>';
+  }
+ }
+ inputs.forEach(input=>input.addEventListener('change',update));
+ update();
+})();
+</script>
+
 </body>
 </html>
