@@ -28,7 +28,7 @@
 <p class="criteria-source">Contenido basado en la investigación «Aprovechamiento productivo del área de trabajo para maquiladores co-packing en Ciudad de México y área metropolitana a través del Diseño Industrial».</p>
 </div>
 <div class="criteria-check">
-<div><p class="kicker">LISTA DE VERIFICACIÓN</p><h3>Antes de dar por adecuada una línea</h3><p>Marca los criterios que la planta cumple actualmente. Cada respuesta afirmativa equivale a 12.5 puntos. La evaluación es orientativa y permite identificar prioridades de mejora; no representa una certificación de seguridad o cumplimiento normativo.</p></div>
+<div><p class="kicker">LISTA DE VERIFICACIÓN</p><h3>Antes de dar por adecuada una línea</h3><p>Marca los criterios que la planta cumple actualmente. Cada respuesta afirmativa equivale a 12.5 puntos. La evaluación es orientativa y permite identificar prioridades de mejora; no representa una certificación de seguridad o cumplimiento normativo.</p><div class="criteria-mascot" id="criteria-mascot" role="img" aria-label="Indicador visual del nivel de adecuación del espacio de trabajo" hidden></div></div>
 <div class="criteria-evaluation">
 <div class="criteria-checklist">
 <label data-title="Definir el flujo de materiales y personas"><input type="checkbox"> El flujo de materiales y personas está definido y no presenta cruces innecesarios.</label>
@@ -211,6 +211,8 @@ document.querySelector('[data-ar]').onclick=async()=>{try{await viewer.activateA
  const level=document.getElementById('criteria-level');
  const message=document.getElementById('criteria-message');
  const priorities=document.getElementById('criteria-priorities');
+ const mascot=document.getElementById('criteria-mascot');
+ let answered=false;
  const feedback=[
   {max:25,title:'Nivel crítico · Requiere atención prioritaria',message:'La línea presenta varias oportunidades de mejora que pueden afectar la seguridad, la ergonomía y la continuidad operativa. Comienza por ordenar el flujo y liberar las rutas de circulación; después atiende los riesgos físicos y las condiciones del puesto. Establece un plan de intervención por etapas.'},
   {max:50,title:'Nivel inicial · Requiere mejoras importantes',message:'Ya existen algunos elementos favorables, pero todavía hay aspectos fundamentales por resolver. Prioriza la distribución espacial, la adaptación antropométrica y la evaluación de la carga física. Define responsables y plazos para corregir los puntos pendientes.'},
@@ -226,6 +228,12 @@ document.querySelector('[data-ar]').onclick=async()=>{try{await viewer.activateA
   fill.style.width=percent+'%';
   progress.setAttribute('aria-valuenow',String(percent));
   const band=feedback.find(item=>percent<=item.max)||feedback[feedback.length-1];
+  if(answered){
+   mascot.hidden=false;
+   mascot.classList.remove('rating-red','rating-yellow','rating-green');
+   mascot.classList.add(percent<=33.33?'rating-red':percent<=66.66?'rating-yellow':'rating-green');
+   mascot.setAttribute('aria-label',percent<=33.33?'Nivel de adecuación bajo: requiere mejoras prioritarias':percent<=66.66?'Nivel de adecuación intermedio: requiere mejoras':'Nivel de adecuación favorable: mantener y mejorar');
+  }else{mascot.hidden=true;}
   level.textContent=band.title;
   message.textContent=band.message;
   const pending=inputs.filter(input=>!input.checked).map(input=>input.closest('label').dataset.title);
@@ -235,7 +243,7 @@ document.querySelector('[data-ar]').onclick=async()=>{try{await viewer.activateA
    priorities.innerHTML='<b>Aspectos por trabajar</b><p>No quedan criterios pendientes en esta lista. Mantén la revisión periódica y la mejora continua.</p>';
   }
  }
- inputs.forEach(input=>input.addEventListener('change',update));
+ inputs.forEach(input=>input.addEventListener('change',()=>{answered=true;update();}));
  update();
 })();
 </script>
