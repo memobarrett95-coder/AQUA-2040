@@ -132,7 +132,7 @@
  background:#211d19;box-shadow:0 12px 28px rgba(45,35,25,.08);
 }
 .criteria-photo-strip img{
- display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+ display:block;width:100%;height:100%;object-fit:contain;object-position:center;
 }
 .criteria-details{padding-top:34px}
 @media(max-width:900px){.criteria-photo-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 18px 0}}
