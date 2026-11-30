@@ -238,6 +238,7 @@ document.querySelector('[data-ar]').onclick=async()=>{try{await viewer.activateA
    mascot.hidden=false;
    mascot.classList.remove('rating-red','rating-yellow','rating-green');
    mascot.classList.add(percent<=33.33?'rating-red':percent<=66.66?'rating-yellow':'rating-green');
+   mascot.innerHTML='<svg viewBox="0 0 180 145" role="img" aria-hidden="true"><ellipse class="mascot-shadow" cx="90" cy="132" rx="42" ry="7"/><path class="mascot-body" d="M54 76 Q42 88 46 112 Q49 128 65 128 L115 128 Q131 128 134 112 Q138 88 126 76 Q113 61 90 61 Q67 61 54 76Z"/><circle class="mascot-body" cx="90" cy="42" r="31"/><path class="mascot-detail" d="M76 39a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm28 0a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/><path class="mascot-line" d="M81 57 Q90 64 99 57 M57 91 L34 105 M123 91 L146 105 M72 128 L66 140 M108 128 L114 140"/></svg>';
    mascot.setAttribute('aria-label',percent<=33.33?'Nivel de adecuación bajo: requiere mejoras prioritarias':percent<=66.66?'Nivel de adecuación intermedio: requiere mejoras':'Nivel de adecuación favorable: mantener y mejorar');
   }else{result.hidden=true;mascot.hidden=true;}
   level.textContent=band.title;
