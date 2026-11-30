@@ -131,8 +131,9 @@
 }
 
 /* User-provided color indicators for checklist results */
+.criteria-intro-column{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .criteria-mascot{
- width:min(100%,190px);height:150px;margin:18px auto 22px;
+ width:100%;height:340px;margin:22px 0 0;
  display:flex;align-items:center;justify-content:center;
  background:none;background-image:none;
 }
@@ -143,9 +144,12 @@
 .criteria-mascot.rating-yellow,
 .criteria-mascot.rating-green{--mascot-color:transparent}
 .criteria-mascot[hidden]{display:none}
-@media(max-width:900px){.criteria-mascot{width:min(72%,190px);height:135px;margin:12px auto 18px}}
+@media(max-width:900px){
+ .criteria-intro-column{display:flex}
+ .criteria-mascot{width:100%;height:260px;margin:12px auto 18px}
+}
 
 /* Checklist confirmation control */
 .criteria-accept{margin:18px 0 22px;cursor:pointer}
 .criteria-score[hidden]{display:none}
-.criteria-score .criteria-mascot{margin:8px auto 22px}
+
