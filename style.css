@@ -142,3 +142,8 @@
 .criteria-mascot.rating-yellow{background-position:50% 50%}
 .criteria-mascot.rating-green{background-position:100% 50%}
 @media(max-width:900px){.criteria-mascot{width:min(72%,220px);margin:10px auto 0}}
+
+/* Checklist confirmation control */
+.criteria-accept{margin:18px 0 22px;cursor:pointer}
+.criteria-score[hidden]{display:none}
+.criteria-score .criteria-mascot{margin:8px auto 22px}
