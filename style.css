@@ -130,20 +130,18 @@
  .criteria-manual{padding-top:45px}
 }
 
-/* Dynamic checklist illustration: inline SVG, independent from external image loading */
+/* User-provided color indicators for checklist results */
 .criteria-mascot{
  width:min(100%,190px);height:150px;margin:18px auto 22px;
  display:flex;align-items:center;justify-content:center;
  background:none;background-image:none;
 }
-.criteria-mascot svg{display:block;width:100%;height:100%;overflow:visible}
-.criteria-mascot .mascot-shadow{fill:#c9c0b6;opacity:.35}
-.criteria-mascot .mascot-body{fill:var(--mascot-color,#f26a21)}
-.criteria-mascot .mascot-detail{fill:#fff8ef}
-.criteria-mascot .mascot-line{fill:none;stroke:#241e19;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.criteria-mascot.rating-red{--mascot-color:#df5145}
-.criteria-mascot.rating-yellow{--mascot-color:#e5b83f}
-.criteria-mascot.rating-green{--mascot-color:#65a875}
+.criteria-mascot img{
+ display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+}
+.criteria-mascot.rating-red,
+.criteria-mascot.rating-yellow,
+.criteria-mascot.rating-green{--mascot-color:transparent}
 .criteria-mascot[hidden]{display:none}
 @media(max-width:900px){.criteria-mascot{width:min(72%,190px);height:135px;margin:12px auto 18px}}
 
